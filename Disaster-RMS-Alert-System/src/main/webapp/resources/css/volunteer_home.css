@@ -1,0 +1,46 @@
+@charset "UTF-8";
+body {
+    background: #f5f7fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    background: #007bff;
+}
+.navbar-brand, .nav-link {
+    color: white !important;
+    font-weight: 500;
+}
+
+/* Title */
+.header-title {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Cards */
+.card {
+    border-radius: 10px;
+}
+
+.card h5 {
+    font-weight: 600;
+}
+
+/* Task box */
+.task-box {
+    transition: 0.3s;
+}
+.task-box:hover {
+    background: #eef3ff;
+    transform: translateY(-2px);
+}
+
+/* Map */
+#map {
+    height: 350px;
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+}

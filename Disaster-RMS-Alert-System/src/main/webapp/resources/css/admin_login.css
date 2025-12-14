@@ -1,0 +1,245 @@
+@charset "UTF-8";
+
+/* ==============================
+   GLOBAL PAGE STYLING
+============================== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    background-size: 200% 200%;
+    animation: gradientMove 10s ease infinite;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==============================
+   LOGIN CARD
+============================== */
+.login-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    width: 380px;
+    padding: 40px 35px;
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+    position: relative;
+    overflow: visible;
+    z-index: 5;
+    isolation: isolate; /* 🩵 added line */
+}
+
+@keyframes fadeIn {
+    0% { transform: translateY(50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Soft glowing background (fixed) */
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 60%);
+    z-index: -1; /* ✅ keeps it behind content */
+    animation: rotateGlow 20s linear infinite;
+    pointer-events: none; /* ✅ ensures it never blocks inputs */
+}
+
+@keyframes rotateGlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ==============================
+   HEADER
+============================== */
+.login-header {
+    background: linear-gradient(135deg, #2a5298, #1e3c72);
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 15px 15px 0 0;
+    margin: -40px -35px 30px -35px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 10;
+}
+
+.login-header .icon {
+    font-size: 2.5rem;
+    color: #ffcc00;
+    margin-bottom: 8px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.9; }
+}
+
+.login-header h2 {
+    font-size: 1.6rem;
+    margin: 8px 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.login-header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* ==============================
+   FORM FIELDS
+============================== */
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 15;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 20; /* ✅ ensures inputs are clickable */
+    background-color: #fff;
+}
+
+.form-control:hover {
+    border-color: #1e3c72;
+}
+
+.form-control:focus {
+    border-color: #2a5298;
+    box-shadow: 0 0 10px rgba(42, 82, 152, 0.3);
+    transform: scale(1.01);
+}
+
+/* ==============================
+   LOGIN BUTTON
+============================== */
+.btn-login {
+    width: 100%;
+    background: linear-gradient(135deg, #2a5298, #1e3c72);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.btn-login i {
+    margin-right: 6px;
+}
+
+.btn-login:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(30, 60, 114, 0.3);
+}
+
+/* Shiny effect */
+.btn-login::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.5s ease;
+}
+
+.btn-login:hover::after {
+    left: 100%;
+}
+
+/* ==============================
+   FOOTER LINKS
+============================== */
+.footer-links {
+    margin-top: 20px;
+}
+
+.footer-links a {
+    color: #1e3c72;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    color: #2a5298;
+}
+
+/* ==============================
+   FOOTER (Included JSP)
+============================== */
+footer {
+    text-align: center;
+    padding: 15px 0;
+    background-color: #1e3c72;
+    color: #ffffff;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    letter-spacing: 0.3px;
+}
+
+footer strong {
+    color: #ffcc00;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+@media (max-width: 480px) {
+    .login-card {
+        width: 90%;
+        padding: 30px 25px;
+    }
+
+    .login-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .login-header p {
+        font-size: 0.85rem;
+    }
+}
+			
