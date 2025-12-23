@@ -1,110 +1,164 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page isELIgnored="false" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NGO Disaster Dashboard</title>
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" 
-          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    
+    <title>NGO Dashboard | Disaster Management</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="css/ngo_home.css" rel="stylesheet" type="text/css" />
+    <style>
+        .hidden { display: none; }
+        .sidebar li { cursor: pointer; transition: 0.3s; }
+        .sidebar li:hover { background: #34495e; }
+        .sidebar li.active { background: #e74c3c; border-left: 5px solid #fff; }
+    </style>
 </head>
 <body>
 
-    <!-- TOP NAVBAR -->
-    <header class="top-nav">
-        <div class="logo">NGO Disaster Portal</div>
-        <ul class="navbar-nav ml-auto">
-        <li class="nav-item">
-            <a class="nav-link btn btn-danger text-white px-4 mx-2" href="ngo_login_reg">Logout</a>
+    <header class="top-nav d-flex justify-content-between align-items-center">
+    <div class="logo d-flex align-items-center">
+    <i class="fa fa-hand-holding-heart"></i> 
+    <span style="margin-left: 15px; letter-spacing: 1px;">NGO Relief Portal</span>
+</div>
+    <div class="user-info d-flex align-items-center">
+        <div class="user-details mr-3 text-right">
+            <small class="d-block text-light" style="opacity: 0.8;">Authorized NGO</small>
+            <span class="font-weight-bold">${ngo.name}</span>
+        </div>
+        <a class="btn btn-danger btn-sm px-3" href="ngo_login_reg">
+            <i class="fa fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+</header>
+
+   <aside class="sidebar">
+    <div class="sidebar-header">
+        <i class="fa fa-shield-alt"></i> Control Panel
+    </div>
+    <ul>
+        <li onclick="showSection('overviewSection')" id="li-overview" class="active">
+            <i class="fa fa-chart-line"></i> <span>Overview</span>
+        </li>
+        <li onclick="showSection('volunteersSection')" id="li-volunteers">
+            <i class="fa fa-users-cog"></i> <span>Field Volunteers</span>
+        </li>
+        <li onclick="showSection('inventorySection')" id="li-inventory">
+            <i class="fa fa-boxes"></i> <span>Inventory</span>
         </li>
     </ul>
-    </header>
+</aside>
 
-    <!-- LEFT SIDEBAR -->
-    <aside class="sidebar">
-        <ul>
-            <li class="active"><i class="fa fa-chart-line"></i> Dashboard</li>
-            <li><i class="fa fa-users"></i> Volunteers</li>
-            <li><i class="fa fa-box"></i> Resources</li>
-            <li><i class="fa fa-bell"></i> Alerts</li>
-            <li><i class="fa fa-hand-holding-heart"></i> Help Requests</li>
-        </ul>
-    </aside>
-
-    <!-- MAIN CONTENT -->
     <main class="content">
 
-        <!-- Welcome Banner -->
-        <section class="welcome-banner">
-            <div class="welcome-text">
-                <h1>Welcome, NGO Team</h1>
-                <p>Manage Resources • Track Volunteers • Respond Faster</p>
-            </div>
-        </section>
+        <div id="overviewSection" class="section">
+            <section class="welcome-banner">
+                <h1>Disaster Control Center</h1>
+                <p>Coordinate emergency relief by assigning verified volunteers.</p>
+            </section>
 
-        <!-- Live Alerts -->
-        <section class="section-title">
-            <h2><i class="fa fa-triangle-exclamation"></i> Live Disaster Alerts</h2>
-        </section>
+            <section class="section-title mb-4">
+                <h2><i class="fa fa-clock text-danger"></i> Pending Emergency Requests</h2>
+            </section>
 
-        <div class="card-grid">
-            <div class="card alert-card red">
-                <h3>Flood Warning</h3>
-                <p><strong>Area:</strong> Indore</p>
-                <p><strong>Severity:</strong> High</p>
-            </div>
-
-            <div class="card alert-card yellow">
-                <h3>Earthquake Tremor</h3>
-                <p><strong>Area:</strong> Bhopal</p>
-                <p><strong>Severity:</strong> Medium</p>
-            </div>
-        </div>
-
-        <!-- Resources Section -->
-        <section class="section-title">
-            <h2><i class="fa fa-boxes-stacked"></i> Available Resources</h2>
-        </section>
-
-        <div class="card-grid">
-            <div class="card">
-                <h3>Food Packets</h3>
-                <p><strong>Quantity:</strong> 120</p>
-                <p><strong>Status:</strong> Available</p>
-            </div>
-
-            <div class="card">
-                <h3>Medical Kits</h3>
-                <p><strong>Quantity:</strong> 80</p>
-                <p><strong>Status:</strong> Low Stock</p>
+            <div class="card-grid">
+                <c:choose>
+                    <c:when test="${empty requests}">
+                        <div class="alert alert-info w-100 shadow-sm">No pending requests at the moment.</div>
+                    </c:when>
+                    <c:otherwise>
+                        <c:forEach var="req" items="${requests}">
+                            <div class="help-card">
+                                <h5 class="text-primary font-weight-bold">${req.type}</h5>
+                                <hr>
+                                <p><strong>Location:</strong> ${req.location}</p>
+                                <p class="small text-muted">${req.desEmg}</p>
+                                
+                                <form action="assignVolunteer" method="post" class="mt-auto">
+                                    <input type="hidden" name="requestId" value="${req.requestid}">
+                                    <select name="vId" class="form-control form-control-sm mb-2" required>
+                                        <option value="">-- Assign Volunteer --</option>
+                                        <c:forEach var="vol" items="${volunteers}">
+                                            <option value="${vol.volunteerId}">${vol.name} (${vol.location})</option>
+                                        </c:forEach>
+                                    </select>
+                                    <button type="submit" class="btn btn-assign btn-block btn-sm">Dispatch</button>
+                                </form>
+                            </div>
+                        </c:forEach>
+                    </c:otherwise>
+                </c:choose>
             </div>
         </div>
 
-        <!-- Volunteers Section -->
-        <section class="section-title">
-            <h2><i class="fa fa-user-friends"></i> Volunteers</h2>
-        </section>
+        <div id="volunteersSection" class="section hidden">
+            <h2 class="mb-4 text-primary"><i class="fa fa-users"></i> Field Volunteers List</h2>
+            <table class="table table-bordered table-hover bg-white shadow-sm">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <c:forEach var="v" items="${volunteers}">
+                        <tr>
+                            <td>${v.volunteerId}</td>
+                            <td>${v.name}</td>
+                            <td>${v.location}</td>
+                            <td>${v.phone}</td>
+                        </tr>
+                    </c:forEach>
+                </tbody>
+            </table>
+        </div>
 
-        <div class="card-grid">
-            <div class="card">
-                <h3>Rohit Sharma</h3>
-                <p>Location: Indore</p>
-                <p>Status: Active</p>
-            </div>
-
-            <div class="card">
-                <h3>Anjali Verma</h3>
-                <p>Location: Ujjain</p>
-                <p>Status: Assigned</p>
+        <div id="inventorySection" class="section hidden">
+            <h2 class="mb-4 text-warning"><i class="fa fa-boxes-stacked"></i> Resource Inventory</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="resource-card p-4 bg-white shadow-sm border-warning">
+                        <i class="fa fa-hamburger fa-2x text-warning"></i>
+                        <h5>Food Supplies</h5>
+                        <p class="h3">120 Units</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="resource-card p-4 bg-white shadow-sm border-danger">
+                        <i class="fa fa-first-aid fa-2x text-danger"></i>
+                        <h5>Medical Kits</h5>
+                        <p class="h3">45 Kits</p>
+                    </div>
+                </div>
             </div>
         </div>
 
     </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Sabhi sections hide karo
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // Targeted section show karo
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // Sidebar links ka active class update karo
+            document.querySelectorAll('.sidebar li').forEach(li => {
+                li.classList.remove('active');
+            });
+            // Clicked li ko active banao (logic based on ID)
+            if(sectionId === 'overviewSection') document.getElementById('li-overview').classList.add('active');
+            if(sectionId === 'volunteersSection') document.getElementById('li-volunteers').classList.add('active');
+            if(sectionId === 'inventorySection') document.getElementById('li-inventory').classList.add('active');
+        }
+    </script>
 
 </body>
 </html>

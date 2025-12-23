@@ -3,6 +3,7 @@ package com.ips.controller;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.UUID;
 
 import javax.servlet.http.HttpServletRequest;
@@ -16,13 +17,14 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.ips.daoimpl.CitizenDaoImpl;
 import com.ips.daoimpl.HelpRequestDaoImpl;
+import com.ips.daoimpl.NearByAlertDaoImpl;
 import com.ips.daoimpl.SafeCitizenDaoImpl;
 import com.ips.pojo.Citizen;
 import com.ips.pojo.HelpRequest;
+import com.ips.pojo.NearByAlert;
 import com.ips.pojo.SafeCitizen;
 import com.ips.service.AlertService;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 @Controller
@@ -36,6 +38,9 @@ public class CitizenLoginController {
     
     @Autowired
     private HelpRequestDaoImpl helpRequestDaoImpl;
+    
+    @Autowired
+    private NearByAlertDaoImpl nearByAlert;
     
     @Autowired
     private AlertService alertService;
@@ -135,7 +140,7 @@ public class CitizenLoginController {
     
     @PostMapping("/safeCitizen")
     public String submitSafeCitizen(
-    		@ModelAttribute  SafeCitizen safe,
+    		@ModelAttribute  SafeCitizen safe, 
     		Model m) {
     	
     	if (safeCitizenDaoImple.saveSafeCitizen(safe)) {
@@ -145,19 +150,33 @@ public class CitizenLoginController {
         }
         
         return "citizen_home";
-    }    
-    
-    @PostMapping("/nearbyAlerts")
-    public String getNearbyAlerts(
-            @RequestParam("latitude") double lat,
-            @RequestParam("longitude") double lon,
-            Model model) {
-
-        // Get alerts within 5 km
-        model.addAttribute("alerts", alertService.getNearbyAlerts(lat, lon, 5));
-
-        return "citizen_home"; // JSP page
     }
-
     
+    @GetMapping("/api/alerts/nearby")
+    @ResponseBody
+    public List<NearByAlert> getNearbyAlerts(
+            @RequestParam double lat,
+            @RequestParam double lon) {
+
+        System.out.println("Alert Request for Location: " + lat + ", " + lon);
+        
+        // Testing ke liye radius 5000km rakha hai taaki data dikhe
+        double radiusKm = 50000; 
+        List<NearByAlert> alerts = alertService.getNearbyAlerts(lat, lon, radiusKm);
+        
+        // Add 1 Manual Test Alert for UI confirmation
+        NearByAlert testAlert = new NearByAlert();
+        testAlert.setType("System Test");
+        testAlert.setSeverity("Normal");
+        testAlert.setLat(lat);
+        testAlert.setLon(lon);
+        testAlert.setDescription("Backend connected successfully! Watching for NASA events.");
+        testAlert.setDistance(0.0);
+        testAlert.setCreatedAt(java.time.LocalDateTime.now().toString());
+        alerts.add(testAlert);
+
+        System.out.println("Total Alerts Found: " + alerts.size());
+        return alerts;
+    }
+ 
 }

@@ -9,7 +9,10 @@ import org.springframework.orm.hibernate5.HibernateTemplate;
 import org.springframework.stereotype.Component;
 
 import com.ips.dao.NgoDao;
+import com.ips.pojo.HelpRequest;
 import com.ips.pojo.Ngo;
+import com.ips.pojo.Resource;
+import com.ips.pojo.Volunteer;
 
 @Component
 public class NgoDaoImpl implements NgoDao{
@@ -69,5 +72,59 @@ public class NgoDaoImpl implements NgoDao{
 	           return null;
 	       }
 		}
+	
+	@Override
+	@Transactional
+	public List<HelpRequest> getAllPendingRequests() {
+	    try {
+	        return hTemplate.execute(session ->
+	            session.createQuery("FROM HelpRequest WHERE volunteerId = 0", HelpRequest.class)
+	                   .getResultList()
+	        );
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        return null;
+	    }
+	}
+
+	@Override
+	@Transactional
+	public List<Volunteer> getAllVolunteers() {
+	    try {
+	        return hTemplate.loadAll(Volunteer.class);
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        return null;
+	    }
+	}
+
+	@Override
+	@Transactional
+	public void assignTask(long requestId, int volunteerId) {
+	    try {
+	        HelpRequest hr = hTemplate.get(HelpRequest.class, requestId);
+	        if (hr != null) {
+	            hr.setVolunteerId(volunteerId);
+	            hr.setStatus("Assigned by NGO"); // Status update [cite: 131]
+	            hTemplate.update(hr);
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
+	}
+
+	@Override
+	public List<HelpRequest> getAllAssignedTasks() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Resource> getAllResources() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	
 	
 }

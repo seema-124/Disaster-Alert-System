@@ -262,3 +262,15 @@ form select:focus, form textarea:focus, form input:focus {
         min-width: auto;
     }
 }
+.alert {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.alert.critical {
+    border: 2px solid red;
+    background-color: #ffe6e6;
+}
+

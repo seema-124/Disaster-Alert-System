@@ -147,33 +147,107 @@
     </form>
 </section>
 	
-    <section id="alertsSection" class="section hidden">
-    	<form id="locationForm" action="nearbyAlerts" method="post">
-        <h2>🔔 Nearby Alerts</h2>
-	        <!-- <input type="hidden" name="latitude" id="lat">
-	    	<input type="hidden" name="longitude" id="lon">
-	    	
-		<h2>Nearby Alerts</h2> -->
-		<%-- 
-				<c:forEach var="a" items="${alerts}">
-				    <div class="alert-box">
-				        <h3>${a.type} - ${a.severity}</h3>
-				        <p>${a.description}</p>
-				        <small>${a.timestamp}</small>
-				    </div>
-		</c:forEach> --%>
-        <div class="alert">
-            <h3>⚠️ Flood Warning</h3>
-            <p>High severity • 2 km away • 10 mins ago</p>
-        </div>
-        <div class="alert critical">
-            <h3>🔥 Fire Incident</h3>
-            <p>Critical • 1.2 km away • 5 mins ago</p>
-        </div>
-        </form>
-    </section>
-   
-    <section id="profileSection" class="section hidden">
+    <section id="alertsSection" class="section hidden"> 
+    <h2>Nearby Emergency Alerts</h2>
+    <button id="enableAlertsBtn" onclick="loadNearbyAlerts()" class="btn-refresh">
+        <i class="fas fa-sync-alt"></i> Check Nearby Alerts
+    </button>
+    
+    <div id="alertsContainer">
+        <p>Click the button above to see alerts near your location.</p>
+    </div>
+    <small id="alertsLastUpdated"></small>
+</section>
+
+<script>
+// 1. Navigation Logic
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(sec => {
+        sec.style.display = 'none';
+    });
+    document.getElementById(sectionId).style.display = 'block';
+}
+
+// 2. Alerts Logic
+const alertIcons = {
+    "Earthquake": "🌋",
+    "Fire": "🔥",
+    "Flood": "🌊",
+    "Medical Emergency": "🚑"
+};
+
+function loadNearbyAlerts() {
+    const container = document.getElementById("alertsContainer");
+    const lastUpdated = document.getElementById("alertsLastUpdated");
+    const btn = document.getElementById("enableAlertsBtn");
+
+    if (!navigator.geolocation) {
+        container.innerHTML = "Geolocation not supported by browser.";
+        return;
+    }
+
+    container.innerHTML = "<p><i class='fas fa-spinner fa-spin'></i> Getting your location...</p>";
+
+    navigator.geolocation.getCurrentPosition(position => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        
+        console.log("Coords:", lat, lon);
+        
+        const contextPath = window.location.pathname.split('/')[1]; 
+        const apiUrl = "/" + contextPath + "/api/alerts/nearby?lat=" + lat + "&lon=" + lon;
+
+        fetch(apiUrl)
+            .then(res => res.json())
+            .then(data => {
+                console.log("API Data:", data);
+                let html = "";
+                if (!data || data.length === 0) {
+                    html = "<div style='padding:20px; background:#e8f5e9; border-radius:10px;'>No nearby live alerts 🎉</div>";
+                } else {
+                	
+                	data.forEach(a => {
+                	    const icon = alertIcons[a.type] || '⚠️';
+                	    const distanceText = a.distance.toFixed(1) + ' km away';
+                	    
+                	    // Google Maps link realistic feel deta hai
+                	    const mapUrl = `https://www.google.com/maps?q=${a.lat},${a.lon}`;
+
+                	    html += `
+                	        <div class="alert-card" style="border-left: 5px solid #ff4b2b; background: #fff; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                	            <div style="display: flex; justify-content: space-between; align-items: start;">
+                	                <h3 style="margin: 0; color: #d32f2f;">${icon} ${a.type}</h3>
+                	                <span style="background: #ffebee; color: #c62828; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold;">LIVE</span>
+                	            </div>
+                	            <p style="margin: 10px 0; color: #333; font-weight: 500;">${a.description}</p>
+                	            <div style="font-size: 13px; color: #666; display: flex; justify-content: space-between;">
+                	                <span>📍 ${distanceText}</span>
+                	                <span>📅 ${new Date(a.createdAt).toLocaleString()}</span>
+                	            </div>
+                	            <hr style="border: 0; border-top: 1px solid #eee; margin: 10px 0;">
+                	            <a href="${mapUrl}" target="_blank" style="color: #1a73e8; text-decoration: none; font-size: 13px; font-weight: bold;">
+                	                <i class="fas fa-map-marker-alt"></i> View exact location on Map
+                	            </a>
+                	        </div>`;
+                	});
+                }
+                container.innerHTML = html;
+                lastUpdated.innerText = "Last updated: " + new Date().toLocaleTimeString();
+            })
+            .catch(err => {
+                container.innerHTML = "<p style='color:red;'>Error fetching data from API. Check Server Console.</p>";
+                console.error("Fetch Error:", err);
+            });
+    }, error => {
+        container.innerHTML = "<p>Please allow location access in your browser settings.</p>";
+    });
+}
+
+// Default view set karein
+showSection('homeSection');
+</script>
+
+ <section id="profileSection" class="section hidden">
     <h2>👤 My Profile</h2>
 		 
     <form id="profileForm">

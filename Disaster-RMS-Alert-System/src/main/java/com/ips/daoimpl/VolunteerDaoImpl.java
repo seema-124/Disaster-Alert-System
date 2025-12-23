@@ -3,13 +3,15 @@ package com.ips.daoimpl;
 import java.util.List;
 
 import javax.transaction.Transactional;
-
+import org.hibernate.query.Query;
+import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.orm.hibernate5.HibernateTemplate;
 import org.springframework.stereotype.Component;
 
 import com.ips.dao.VolunteerDao;
+import com.ips.pojo.HelpRequest;
 import com.ips.pojo.Volunteer;
 
 @Component
@@ -69,4 +71,41 @@ public class VolunteerDaoImpl implements VolunteerDao {
         }
     }
 
+    @Transactional
+    public void updateTaskStatus(int taskId, String status) {
+        Session session = sessionFactory.getCurrentSession();
+        HelpRequest hr = session.get(HelpRequest.class, taskId);
+        if(hr != null) {
+            hr.setStatus(status);
+            session.update(hr);
+        }
+    }
+    
+ // Method to fetch tasks assigned to a specific volunteer
+    public List<HelpRequest> getTasksForVolunteer(int volunteerId) {
+        Session session = sessionFactory.openSession();
+        // Fetching only those requests where volunteerId matches
+        Query<HelpRequest> query = session.createQuery("from HelpRequest where volunteerId = :vid", HelpRequest.class);
+        query.setParameter("vid", volunteerId);
+        List<HelpRequest> list = query.list();
+        session.close();
+        return list;
+    }
+
+    // Method to update status
+    @Transactional
+    public boolean updateTaskStatus(Long requestId, String status) {
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            HelpRequest hr = session.get(HelpRequest.class, requestId);
+            if (hr != null) {
+                hr.setStatus(status);
+                session.update(hr);
+                return true;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }
