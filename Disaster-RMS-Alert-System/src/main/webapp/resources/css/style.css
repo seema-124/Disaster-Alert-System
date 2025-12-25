@@ -10,7 +10,8 @@ body {
   align-items: center;
   justify-content: center;
   font-family: 'Open Sans', sans-serif;
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  background-image: url("/resources/images/disaster-bg.jpg");
+  /* background: linear-gradient(135deg, #1e3c72, #2a5298); */
   background-size: cover;
   background-attachment: fixed;
   color: #ffffff;

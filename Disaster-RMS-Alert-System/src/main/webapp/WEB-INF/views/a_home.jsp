@@ -1,176 +1,113 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page isELIgnored="false" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Disaster Resource Management</title>
-
-    <!-- Bootstrap -->
-    <link rel="stylesheet" 
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" 
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        body{
-            background:#f3f5f9;
-        }
-        .sidebar{
-            width:260px;
-            background:#343a40;
-            height:100vh;
-            position:fixed;
-            padding-top:20px;
-        }
-        .sidebar a{
-            color:white;
-            padding:13px;
-            display:block;
-            text-decoration:none;
-            font-size:16px;
-        }
-        .sidebar a:hover{
-            background:#495057;
-            transition:0.3s;
-        }
-        .content{
-            margin-left:270px;
-            padding:20px;
-        }
-        .card{
-            border-radius:15px;
-        }
-        .profile-icon-container {
-		    display: flex;
-		    justify-content: center; 
-		    align-items: center; 
-		    height: 150px; 
-		    width: 100%;
-		}
-		
-		#defaultIcon {
-		    font-size: 100px; 
-		    color: #007bff;
-		}
-    </style>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="css/a_home.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
 <body>
 
-<!-- Sidebar -->
 <div class="sidebar">
-	
     <div class="profile-icon-container">
-    <i id="defaultIcon" class="fas fa-user-circle"></i>
-	</div>
+        <i id="defaultIcon" class="fas fa-user-circle"></i>
+    </div>
     <h4 class="text-center text-white mb-4">Admin Panel</h4>
-    
-    <a href="admin_dashboard.jsp"><i class="fa fa-home"></i> Dashboard</a>
-    <a href="manage_ngos.jsp"><i class="fa fa-handshake-angle"></i> Manage NGOs</a>
-    <a href="manage_volunteers.jsp"><i class="fa fa-users"></i> Manage Volunteers</a>
-    <a href="manage_resources.jsp"><i class="fa fa-box"></i> Manage Resources</a>
-    <a href="view_help_requests.jsp"><i class="fa fa-bell"></i> Help Requests</a>
+    <a href="a_home"><i class="fa fa-home"></i> Dashboard</a>
+	<a href="manage_ngos"><i class="fa fa-handshake-angle"></i> Manage NGOs</a>
+	<a href="manage_volunteers"><i class="fa fa-users"></i> Manage Volunteers</a>
     <a href="a_login"><i class="fa fa-sign-out-alt"></i> Logout</a>
 </div>
 
-<!-- Main Content -->
 <div class="content">
     <h2 class="mb-4">Welcome, Admin</h2>
 
     <div class="row">
-
-        <!-- NGOs -->
         <div class="col-md-4 mb-4">
-            <div class="card shadow p-3">
+            <div class="card shadow p-3 border-0">
                 <div class="d-flex justify-content-between">
-                    <h5>Total NGOs</h5>
+                    <h5 class="text-muted">Total NGOs</h5>
                     <i class="fa fa-handshake-angle fa-2x text-primary"></i>
                 </div>
-                <h3 class="mt-3">
-                    <%-- Example dynamic data --%>
-                    <%= (request.getAttribute("ngos") != null) ? request.getAttribute("ngos") : "12" %>
-                </h3>
+                <h3 class="mt-2">${ngos != null ? ngos : 0}</h3>
             </div>
         </div>
-
-        <!-- Volunteers -->
         <div class="col-md-4 mb-4">
-            <div class="card shadow p-3">
+            <div class="card shadow p-3 border-0">
                 <div class="d-flex justify-content-between">
-                    <h5>Total Volunteers</h5>
+                    <h5 class="text-muted">Total Volunteers</h5>
                     <i class="fa fa-users fa-2x text-success"></i>
                 </div>
-                <h3 class="mt-3">
-                    <%= (request.getAttribute("volunteers") != null) ? request.getAttribute("volunteers") : "34" %>
-                </h3>
+                <h3 class="mt-2">${volunteers != null ? volunteers : 0}</h3>
             </div>
         </div>
-
-        <!-- Active Help Requests -->
         <div class="col-md-4 mb-4">
-            <div class="card shadow p-3">
+            <div class="card shadow p-3 border-0">
                 <div class="d-flex justify-content-between">
-                    <h5>Active Help Requests</h5>
+                    <h5 class="text-muted">Active Alerts</h5>
                     <i class="fa fa-bell fa-2x text-danger"></i>
                 </div>
-                <h3 class="mt-3">
-                    <%= (request.getAttribute("requests") != null) ? request.getAttribute("requests") : "8" %>
-                </h3>
+                <h3 class="mt-2">${requestsCount != null ? requestsCount : 0}</h3>
             </div>
         </div>
     </div>
 
-    <!-- Table: Latest Help Requests -->
-    <div class="card shadow mt-4">
-        <div class="card-header bg-primary text-white">
-            <h5 class="mb-0">Latest Help Requests</h5>
+    <div class="card shadow mt-4 border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0"><i class="fas fa-list-ul me-2"></i>Latest Help Requests</h5>
         </div>
-
         <div class="card-body">
-            <table class="table table-striped">
-                <thead>
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
                     <tr>
-                        <th>Request ID</th>
-                        <th>Citizen Name</th>
+                        <th>ID</th>
+                        <th>Citizen</th>
                         <th>Location</th>
                         <th>Urgency</th>
                         <th>Status</th>
-                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <%-- Example static sample rows, replace with DB data --%>
-                    <tr>
-                        <td>REQ123</td>
-                        <td>Ravi Kumar</td>
-                        <td>Indore, MP</td>
-                        <td>High</td>
-                        <td>Pending</td>
-                        <td><a href="#" class="btn btn-sm btn-success">Assign</a></td>
-                    </tr>
-
-                    <tr>
-                        <td>REQ456</td>
-                        <td>Priya Sharma</td>
-                        <td>Bhopal, MP</td>
-                        <td>Medium</td>
-                        <td>In Progress</td>
-                        <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
-                    </tr>
-
+                    <c:choose>
+                        <c:when test="${not empty latestRequests}">
+                            <c:forEach var="req" items="${latestRequests}">
+							    <tr>
+							        <td><strong>#${req.requestid}</strong></td> <td>${req.type}</td> <td><i class="fas fa-map-marker-alt text-muted me-1"></i> ${req.location}</td> <td>
+							            <span class="badge ${req.urgency == 'High' ? 'bg-danger' : 'bg-warning text-dark'}">
+							                ${req.urgency}
+							            </span>
+							        </td>
+							        <td>
+									    <c:choose>
+									        <%-- Only show Assign button if the status is exactly 'pending' --%>
+									        <c:when test="${req.status == 'pending'}">
+									            <a href="assignTask?id=${req.requestid}" class="btn btn-sm btn-success">Assign</a>
+									        </c:when>
+									        <%-- If already assigned, show the Volunteer ID instead --%>
+									        <c:otherwise>
+									            <span class="badge bg-secondary">Assigned (ID: ${req.volunteerId})</span>
+									        </c:otherwise>
+									    </c:choose>
+									</td>
+							    </tr>
+							</c:forEach>
+                        </c:when>
+                        <c:otherwise>
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">No active help requests found.</td>
+                            </tr>
+                        </c:otherwise>
+                    </c:choose>
                 </tbody>
             </table>
         </div>
     </div>
-
 </div>
 
-<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 </html>
