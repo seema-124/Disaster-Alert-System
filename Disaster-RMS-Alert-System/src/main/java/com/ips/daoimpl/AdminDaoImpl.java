@@ -49,6 +49,15 @@ public class AdminDaoImpl implements AdminDao{
 				return null;
 			}
 		}
+	   
+	   @Transactional
+	   public void approveNgo(int ngoId) {
+	       Ngo ngo = sessionFactory.getCurrentSession().get(Ngo.class, ngoId);
+	       if (ngo != null) {
+	           ngo.setStatus("APPROVED");
+	           sessionFactory.getCurrentSession().update(ngo);
+	       }
+	   }
 	
 		@Transactional
 		public List<Volunteer> getAllVolunteers() {

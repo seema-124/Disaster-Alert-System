@@ -52,15 +52,15 @@
         <h2 class="welcome">Welcome, <span id="citizenName"><%=c.getName() %></span> 👋</h2>
         <p class="sub">You are logged in as a Citizen</p>
 
-        <div class="emergency-banner" onclick="showSection('requestHelpForm')">
-            <h3>🚨 Need Help?</h3>
-            <p>Tap here to request emergency assistance</p>
-        </div>
+        <div class="emergency-banner" onclick="sendSOS()">
+			    <h3>🚨 EMERGENCY SOS</h3>
+			    <p>Tap here to send your Live Location to nearby NGOs instantly</p>
+		</div>
 
         <div class="card-container">
             <div class="card" onclick="showSection('requestHelpForm')">
                 <div class="icon">🆘</div>
-                <h3>Request Help</h3>
+                <h3>🚨 Need Help?</h3>
                 <p>Get immediate assistance</p>
             </div>
 
@@ -157,7 +157,29 @@
         <p>Click the button above to see alerts near your location.</p>
     </div>
     <small id="alertsLastUpdated"></small>
-</section>
+	</section>
+	
+	<section id="profileSection" class="section hidden">
+    <h2>👤 My Profile</h2>
+		 
+    <form id="profileForm">
+
+        <label><strong>Citizen ID:</strong></label>
+        <input type="text" id="citizenid" value="<%= c.getCitizenid() %>" readonly>
+
+        <label><strong>Name:</strong></label>
+        <input type="text" id="name" value="<%= c.getName() %>" readonly>
+
+        <label><strong>Email:</strong></label>
+        <input type="email" id="email" value="<%= c.getEmail() %>" readonly>
+
+        <label><strong>Phone:</strong></label>
+        <input type="text" id="phone" value="<%= c.getPhone() %>" maxlength="10" readonly>
+
+        <label><strong>Address:</strong></label>
+        <textarea id="address" rows="3" readonly><%= c.getAddress() %></textarea>
+    </form>
+	</section>
 
 <script>
 // 1. Navigation Logic
@@ -243,32 +265,47 @@ function loadNearbyAlerts() {
     });
 }
 
-// Default view set karein
+function sendSOS() {
+    if (confirm("🚨 SOS ALERT! Do you want to send your live location to NGOs?")) {
+        if (!navigator.geolocation) {
+            alert("Geolocation is not supported by your browser.");
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            // Form data prepare
+            const formData = new URLSearchParams();
+            formData.append('type', 'SOS Emergency');
+            formData.append('urgency', 'High');
+            formData.append('desEmg', 'URGENT: SOS Button Triggered! Citizen needs immediate help.');
+            formData.append('affectedpeople', '1');
+            formData.append('location', 'Lat: ' + lat + ', Lon: ' + lon);
+            formData.append('requestType', 'SOS'); //to identify Controller
+
+            //helpRequest mapping
+            fetch('helpRequest', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData
+            }).then(res => {
+                alert("✅ SOS Sent! Emergency teams have been notified.");
+                window.location.reload();
+            }).catch(err => {
+                alert("❌ SOS Failed. Please try manually through the form.");
+            });
+
+        }, error => {
+            alert("Please allow location access for SOS features.");
+        });
+    }
+}
+
+// Default view 
 showSection('homeSection');
 </script>
-
- <section id="profileSection" class="section hidden">
-    <h2>👤 My Profile</h2>
-		 
-    <form id="profileForm">
-
-        <label><strong>Citizen ID:</strong></label>
-        <input type="text" id="citizenid" value="<%= c.getCitizenid() %>" readonly>
-
-        <label><strong>Name:</strong></label>
-        <input type="text" id="name" value="<%= c.getName() %>" readonly>
-
-        <label><strong>Email:</strong></label>
-        <input type="email" id="email" value="<%= c.getEmail() %>" readonly>
-
-        <label><strong>Phone:</strong></label>
-        <input type="text" id="phone" value="<%= c.getPhone() %>" maxlength="10" readonly>
-
-        <label><strong>Address:</strong></label>
-        <textarea id="address" rows="3" readonly><%= c.getAddress() %></textarea>
-    </form>
-</section>
-
 
 </div>
 </body>

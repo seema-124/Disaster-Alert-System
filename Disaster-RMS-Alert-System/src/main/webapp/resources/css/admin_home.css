@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6; /* Subtle light gray background */
+    margin: 0;
+}
+
+/* --- Sidebar Refinement --- */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    background: #2c3e50; /* Deep Navy */
+    left: 0;
+    top: 0;
+    transition: all 0.3s;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+.profile-icon-container {
+    padding: 30px 0;
+    text-align: center;
+}
+
+#defaultIcon {
+    font-size: 80px;
+    color: #3498db; /* Elegant Blue */
+}
+
+.sidebar h4 {
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 20px;
+}
+
+.sidebar a {
+    color: rgba(255,255,255,0.7);
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.sidebar a i { margin-right: 15px; width: 20px; }
+
+.sidebar a:hover, .sidebar a.active {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border-left: 4px solid #3498db; /* Sidebar active indicator */
+}
+
+/* --- Content & Cards --- */
+.content {
+    margin-left: 260px;
+    padding: 40px;
+    color: #333;
+}
+
+.card {
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.card.shadow {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05) !important; /* Soft elevation */
+}
+
+.stat-card:hover { transform: translateY(-5px); }
+
+.card-header.bg-primary {
+    background: #3498db !important; /* Brighter Blue Header */
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    color: #7f8c8d;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 15px;
+    border: none;
+}
+
+.table tbody td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 6px; /* Squarer, cleaner badges */
+}

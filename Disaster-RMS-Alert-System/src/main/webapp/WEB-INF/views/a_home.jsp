@@ -7,8 +7,9 @@
     <meta charset="UTF-8">
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link href="css/a_home.css" rel="stylesheet" type="text/css">
+    <link href="css/admin_home.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
 </head>
 <body>
 
@@ -42,7 +43,7 @@
                     <h5 class="text-muted">Total Volunteers</h5>
                     <i class="fa fa-users fa-2x text-success"></i>
                 </div>
-                <h3 class="mt-2">${volunteers != null ? volunteers : 0}</h3>
+                <h3 class="mt-2">${volunteersCount != null ? volunteersCount : 0}</h3>
             </div>
         </div>
         <div class="col-md-4 mb-4">
@@ -61,53 +62,84 @@
             <h5 class="mb-0"><i class="fas fa-list-ul me-2"></i>Latest Help Requests</h5>
         </div>
         <div class="card-body">
-            <table class="table table-hover align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>ID</th>
-                        <th>Citizen</th>
-                        <th>Location</th>
-                        <th>Urgency</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <c:choose>
-                        <c:when test="${not empty latestRequests}">
-                            <c:forEach var="req" items="${latestRequests}">
-							    <tr>
-							        <td><strong>#${req.requestid}</strong></td> <td>${req.type}</td> <td><i class="fas fa-map-marker-alt text-muted me-1"></i> ${req.location}</td> <td>
-							            <span class="badge ${req.urgency == 'High' ? 'bg-danger' : 'bg-warning text-dark'}">
-							                ${req.urgency}
-							            </span>
-							        </td>
-							        <td>
-									    <c:choose>
-									        <%-- Only show Assign button if the status is exactly 'pending' --%>
-									        <c:when test="${req.status == 'pending'}">
-									            <a href="assignTask?id=${req.requestid}" class="btn btn-sm btn-success">Assign</a>
-									        </c:when>
-									        <%-- If already assigned, show the Volunteer ID instead --%>
-									        <c:otherwise>
-									            <span class="badge bg-secondary">Assigned (ID: ${req.volunteerId})</span>
-									        </c:otherwise>
-									    </c:choose>
-									</td>
-							    </tr>
-							</c:forEach>
-                        </c:when>
-                        <c:otherwise>
-                            <tr>
-                                <td colspan="6" class="text-center py-4 text-muted">No active help requests found.</td>
-                            </tr>
-                        </c:otherwise>
-                    </c:choose>
-                </tbody>
-            </table>
-        </div>
+	    <table id="adminTable" class="table table-hover align-middle">
+	        <thead class="table-light">
+	            <tr>
+	                <th>ID</th>
+	                <th>Request Type</th>
+	                <th>Location</th>
+	                <th>Urgency</th>
+	                <th>Action</th>
+	            </tr>
+	        </thead>
+	        <tbody>
+	            <c:forEach var="req" items="${latestRequests}">
+	                <tr class="${req.type == 'SOS Emergency' ? 'table-danger' : ''}">
+	                    <td><strong>#${req.requestid}</strong></td> 
+	                    <td>
+	                        <c:if test="${req.type == 'SOS Emergency'}">
+	                            <span class="badge bg-danger blink">SOS ALERT</span><br>
+	                        </c:if>
+	                        ${req.type}
+	                    </td> 
+	                    <td>
+	                        <i class="fas fa-map-marker-alt text-muted me-1"></i> ${req.location}
+	                        <br>
+	                        <a href="https://www.google.com/maps?q=${req.location}" target="_blank" class="small text-primary">View on Map</a>
+	                    </td> 
+	                    <td>
+	                        <span class="badge ${req.urgency == 'High' ? 'bg-danger' : 'bg-warning text-dark'}">
+	                            ${req.urgency}
+	                        </span>
+	                    </td>
+	                    <td>
+						    <c:choose>
+						        <c:when test="${req.status == 'pending' || req.status == 'Pending'}">
+						            <form action="processAssignment" method="post" class="d-flex gap-1">
+						                <input type="hidden" name="requestId" value="${req.requestid}">
+						                
+						                <select name="volunteerId" class="form-select form-select-sm" style="width: 150px;" required>
+						                    <option value="" disabled selected>Select Volunteer</option>
+						                    <c:forEach var="vol" items="${volunteers}">
+						                        <option value="${vol.volunteerId}">${vol.name} (${vol.location})</option>
+						                    </c:forEach>
+						                </select>
+						                
+						                <button type="submit" class="btn btn-sm btn-success">
+						                    <i class="fa fa-check"></i>
+						                </button>
+						            </form>
+						        </c:when>
+						        <c:otherwise>
+						            <span class="badge bg-light text-success border w-100">
+						                <i class="fas fa-check-circle"></i> Assigned
+						            </span>
+						        </c:otherwise>
+						    </c:choose>
+						</td>
+	                </tr>
+	            </c:forEach>
+	        </tbody>
+	    </table>
+	</div>
     </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#adminTable').DataTable({
+            "order": [[ 0, "desc" ]], 
+            "language": {
+                "search": "Filter Requests:", 
+                "lengthMenu": "Show _MENU_ entries"
+            }
+        });
+    });
+</script>
 </body>
 </html>

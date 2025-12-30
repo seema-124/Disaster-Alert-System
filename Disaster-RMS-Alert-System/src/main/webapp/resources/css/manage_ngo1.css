@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- 1. Base Layout --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    display: flex;
+}
+
+/* --- 2. Main Content Container --- */
+.content {
+    margin-left: 80px;
+    padding: 40px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+}
+
+/* --- 3. Card Styling --- */
+.card {
+    background: white;
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 8px 24px rgba(149, 157, 165, 0.1) !important; /* Soft elevation */
+}
+
+.card-header {
+    background-color: #007bff !important;
+    color: white !important;
+    padding: 15px 25px !important;
+}
+
+.card-header h5 {
+    font-size: 16px;
+    font-weight: 600;
+    color: white !important;
+}
+
+/* --- 4. Table Design --- */
+.table thead th {
+    background-color: #e1f5fe;
+    color: rgb(0, 0, 128);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 18px 15px;
+    border-bottom: 1px solid #edf2f9;
+}
+
+.table tbody td {
+    padding: 18px 15px;
+    color: #2c3e50;
+    font-size: 14px;
+    border-bottom: 1px solid #f1f4f8;
+}
+
+/* --- 5. Action Buttons & Badges --- */
+.btn-action-delete {
+    color: #e74c3c;
+    background: #fff5f5;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-action-delete:hover {
+    background: #e74c3c;
+    color: white;
+    transform: scale(1.05);
+}
+
+.text-danger {
+    color: #e74c3c !important; 
+}
+.table-responsive {
+    padding: 19px !important;
+}
+/* --- 6. Footer & Navigation --- */
+.footer-links {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.footer-links a {
+    color: #2ecc71;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #27ae60;
+    text-decoration: underline;
+}

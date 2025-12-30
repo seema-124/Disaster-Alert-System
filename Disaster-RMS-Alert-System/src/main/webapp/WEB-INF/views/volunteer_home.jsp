@@ -67,7 +67,16 @@
     </section>
 
     <section id="tasksSection" class="section hidden" style="display:none;">
-    <h2>📋 My Assigned Tasks</h2>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>📋 My Assigned Tasks</h2>
+        
+        <select id="taskStatusFilter" class="form-control" style="width: 180px; padding: 5px; border-radius: 5px;">
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+    </div>
     
     <c:if test="${empty taskList}">
         <div class="task-box">
@@ -76,7 +85,7 @@
     </c:if>
 
     <c:forEach var="task" items="${taskList}">
-        <div class="task-box" style="margin-bottom: 20px; border-left: 5px solid ${task.status == 'Resolved' ? '#2ecc71' : '#f1c40f'};">
+        <div class="task-box task-card" data-status="${task.status}" style="margin-bottom: 20px; border-left: 5px solid ${task.status == 'Resolved' ? '#2ecc71' : '#f1c40f'};">
             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                 <div>
                     <h3 style="color: #2c3e50;">${task.type} <span style="font-size: 12px; background: #eee; padding: 2px 8px; border-radius: 10px;">ID: #${task.requestid}</span></h3>
@@ -194,6 +203,20 @@ function showSection(sectionId, element) {
         element.classList.add('active');
     }
 }
+document.getElementById('taskStatusFilter').addEventListener('change', function() {
+    const selectedStatus = this.value;
+    const taskCards = document.querySelectorAll('.task-card');
+
+    taskCards.forEach(card => {
+        const cardStatus = card.getAttribute('data-status');
+        
+        if (selectedStatus === 'all' || cardStatus === selectedStatus) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
 </script>
 
 </body>

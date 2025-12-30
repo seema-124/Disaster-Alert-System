@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- Layout Setup --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6; /* Subtle light gray */
+    margin: 0;
+}
+
+/* --- Content Alignment (Fixes the Corner Issue) --- */
+.content {
+     margin-left: 80px;
+    padding: 40px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+}
+
+/* --- Centered Table Container --- */
+.table-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h3 {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+/* --- Card & Table Styling --- */
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    border: none !important;
+}
+
+.table-success {
+    background-color: #2ecc71 !important; /* Elegant Green */
+    color: white !important;
+}
+
+.table-success th {
+    padding: 15px 20px;
+    font-weight: 500;
+    border: none;
+}
+
+.table tbody td {
+    padding: 18px 20px;
+    vertical-align: middle;
+    color: #34495e;
+    border-bottom: 1px solid #f1f4f8;
+}
+
+/* --- Status Badges --- */
+.badge.bg-info {
+    background-color: #e1f5fe !important;
+    color: #0288d1 !important;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* --- Footer Links --- */
+.footer-links {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.footer-links a {
+    color: #2ecc71;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #27ae60;
+    text-decoration: underline;
+}

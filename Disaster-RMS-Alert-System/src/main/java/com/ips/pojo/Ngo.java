@@ -18,13 +18,14 @@ public class Ngo {
 	private String contact;
 	private String email;
 	private String password;
+	private String status = "PENDING";
 	
 	public Ngo() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
 
-	public Ngo(int ngoid, String name, String location, String contact, String email, String password) {
+	public Ngo(int ngoid, String name, String location, String contact, String email, String password, String status) {
 		super();
 		this.ngoid = ngoid;
 		this.name = name;
@@ -32,6 +33,15 @@ public class Ngo {
 		this.contact = contact;
 		this.email = email;
 		this.password = password;
+		this.status = status;
+	}
+	
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
 	}
 
 	public int getNgoid() {
@@ -85,7 +95,7 @@ public class Ngo {
 	@Override
 	public String toString() {
 		return "Ngo [ngoid=" + ngoid + ", name=" + name + ", location=" + location + ", contact=" + contact + ", email="
-				+ email + ", password=" + password + "]";
+				+ email + ", password=" + password + ", status=" + status + "]";
 	}
 	
 }

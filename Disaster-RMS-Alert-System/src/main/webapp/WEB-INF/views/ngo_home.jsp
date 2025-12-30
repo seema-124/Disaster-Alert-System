@@ -9,13 +9,7 @@
     <title>NGO Dashboard | Disaster Management</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="css/ngo_home.css" rel="stylesheet" type="text/css" />
-    <style>
-        .hidden { display: none; }
-        .sidebar li { cursor: pointer; transition: 0.3s; }
-        .sidebar li:hover { background: #34495e; }
-        .sidebar li.active { background: #e74c3c; border-left: 5px solid #fff; }
-    </style>
+    <link href="css/ngo_home1.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
 
@@ -71,24 +65,40 @@
                     </c:when>
                     <c:otherwise>
                         <c:forEach var="req" items="${requests}">
-                            <div class="help-card">
-                                <h5 class="text-primary font-weight-bold">${req.type}</h5>
-                                <hr>
-                                <p><strong>Location:</strong> ${req.location}</p>
-                                <p class="small text-muted">${req.desEmg}</p>
-                                
-                                <form action="assignVolunteer" method="post" class="mt-auto">
-                                    <input type="hidden" name="requestId" value="${req.requestid}">
-                                    <select name="vId" class="form-control form-control-sm mb-2" required>
-                                        <option value="">-- Assign Volunteer --</option>
-                                        <c:forEach var="vol" items="${volunteers}">
-                                            <option value="${vol.volunteerId}">${vol.name} (${vol.location})</option>
-                                        </c:forEach>
-                                    </select>
-                                    <button type="submit" class="btn btn-assign btn-block btn-sm">Dispatch</button>
-                                </form>
-                            </div>
-                        </c:forEach>
+						    <div class="help-card ${req.type == 'SOS Emergency' ? 'sos-card' : ''}">
+						        
+						        <div class="d-flex justify-content-between align-items-center">
+						            <h5 class="${req.type == 'SOS Emergency' ? 'text-danger' : 'text-primary'} font-weight-bold">
+						                ${req.type}
+						            </h5>
+						            <c:if test="${req.type == 'SOS Emergency'}">
+						                <span class="badge badge-danger blink">HIGH PRIORITY</span>
+						            </c:if>
+						        </div>
+						        
+						        <hr>
+						        <p><strong>Location:</strong> ${req.location}</p>
+						        <p class="small text-muted">${req.desEmg}</p>
+						
+						        <c:if test="${req.type == 'SOS Emergency'}">
+						            <a href="https://www.google.com/maps/search/?api=1&query=${req.location}" 
+						               target="_blank" class="btn btn-dark btn-sm btn-block mb-2">
+						                <i class="fa fa-map-marker-alt"></i> Locate on Google Maps
+						            </a>
+						        </c:if>
+						
+						        <form action="assignVolunteer" method="post" class="mt-auto">
+						            <input type="hidden" name="requestId" value="${req.requestid}">
+						            <select name="vId" class="form-control form-control-sm mb-2" required>
+						                <option value="">-- Assign Volunteer --</option>
+						                <c:forEach var="vol" items="${volunteers}">
+						                    <option value="${vol.volunteerId}">${vol.name} (${vol.location})</option>
+						                </c:forEach>
+						            </select>
+						            <button type="submit" class="btn btn-assign btn-block btn-sm">Assign Now</button>
+						        </form>
+						    </div>
+						</c:forEach>
                     </c:otherwise>
                 </c:choose>
             </div>

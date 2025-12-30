@@ -67,23 +67,32 @@ public class AdminLoginController {
 	    }
 	}
 	
-    @GetMapping("/a_home")
-    public String dynamicAdminHome(Model m, HttpSession session) {
-        if (session.getAttribute("adminid") == null) {
-            return "redirect:/a_login";
-        }
+	@GetMapping("/approveNgo")
+	public String approveNgo(@RequestParam("id") int id) {
+	    daoimpl.approveNgo(id);
+	    return "redirect:/manage_ngos";
+	}
+	
+	@GetMapping("/a_home")
+	public String dynamicAdminHome(Model m, HttpSession session) {
+	    if (session.getAttribute("adminid") == null) {
+	        return "redirect:/a_login";
+	    }
 
-        // Fetch dynamic counts using your DAO methods
-        m.addAttribute("ngos", daoimpl.getNgoCount());
-        m.addAttribute("volunteers", daoimpl.getVolunteerCount());
-        m.addAttribute("requestsCount", daoimpl.getActiveRequestsCount());
-        
-        // Fetch the list for the table
-        List<HelpRequest> latestRequests = daoimpl.getAllHelpRequests();
-        m.addAttribute("latestRequests", latestRequests);
-        
-        return "a_home"; 
-    }  
+	    // Dynamic counts for top cards
+	    m.addAttribute("ngos", daoimpl.getNgoCount());
+	    m.addAttribute("volunteersCount", daoimpl.getVolunteerCount());
+	    m.addAttribute("requestsCount", daoimpl.getActiveRequestsCount());
+	    
+	    m.addAttribute("volunteers", daoimpl.getAllVolunteers()); 
+	    
+	    // Help requests for the table
+	    List<HelpRequest> latestRequests = daoimpl.getAllHelpRequests();
+	    m.addAttribute("latestRequests", latestRequests);
+	    
+	    return "a_home"; 
+	}
+    
     
     @GetMapping("/assignTask")
     public String showAssignPage(@RequestParam("id") Long requestId, Model m) {

@@ -42,9 +42,9 @@ public class NgoLoginController {
             Model m) throws Exception {
 
         if (daoImpl.addNewNgo(n)) {
-            m.addAttribute("success", "Member Registered Successfully!");
+            m.addAttribute("success", "Ngo Registered Successfully!");
         } else {
-            m.addAttribute("msg", "Member Could Not Be Registered / Already Exists");
+            m.addAttribute("msg", "Ngo Could Not Be Registered / Already Exists");
         }
 
         return "ngo_login_reg"; 
@@ -52,13 +52,17 @@ public class NgoLoginController {
     
     @PostMapping("/checkNgoCredentials")
     public String checkNgoCredentials(Ngo n, Model m, HttpServletRequest request) {
-
         Ngo ngo = daoImpl.checkNgoCredentials(n);
 
         if (ngo != null) {
+        	
+            if (!"APPROVED".equals(ngo.getStatus())) {
+                m.addAttribute("msg", "Your NGO is not yet approved by Admin.");
+                return "ngo_login_reg";
+            }
+            
             HttpSession oldSession = request.getSession(false);
             if (oldSession != null) oldSession.invalidate();
-
             HttpSession session = request.getSession(true);
             session.setAttribute("ngo", ngo);
             return "redirect:/ngo_home";
